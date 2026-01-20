@@ -192,16 +192,7 @@ class Minesweeper {
         const gameBoard = document.getElementById('game-board');
         gameBoard.innerHTML = '';
         
-        let cellSize;
-        if (this.currentDifficulty === 'hard') {
-            cellSize = '28px';
-        } else if (this.currentDifficulty === 'medium') {
-            cellSize = '32px';
-        } else {
-            cellSize = '35px';
-        }
-        
-        gameBoard.style.gridTemplateColumns = `repeat(${this.cols}, ${cellSize})`;
+        gameBoard.style.gridTemplateColumns = `repeat(${this.cols}, 1fr)`;
 
         for (let row = 0; row < this.rows; row++) {
             for (let col = 0; col < this.cols; col++) {
@@ -209,20 +200,6 @@ class Minesweeper {
                 cell.className = 'cell';
                 cell.dataset.row = row;
                 cell.dataset.col = col;
-                
-                if (this.currentDifficulty === 'hard') {
-                    cell.style.width = cellSize;
-                    cell.style.height = cellSize;
-                    cell.style.fontSize = '14px';
-                } else if (this.currentDifficulty === 'medium') {
-                    cell.style.width = cellSize;
-                    cell.style.height = cellSize;
-                    cell.style.fontSize = '16px';
-                } else {
-                    cell.style.width = cellSize;
-                    cell.style.height = cellSize;
-                    cell.style.fontSize = '18px';
-                }
 
                 cell.addEventListener('click', () => this.handleClick(row, col));
                 cell.addEventListener('contextmenu', (e) => {
