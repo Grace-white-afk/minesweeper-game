@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>经典扫雷</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>扫雷</h1>
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-difficulty="easy">初级</button>
+                <button class="difficulty-btn" data-difficulty="medium">中级</button>
+                <button class="difficulty-btn" data-difficulty="hard">高级</button>
+            </div>
+        </header>
+
+        <div class="game-info">
+            <div class="info-item">
+                <span class="info-label">地雷:</span>
+                <span class="info-value" id="mine-count">10</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">时间:</span>
+                <span class="info-value" id="timer">000</span>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button class="control-btn" id="pause-btn">暂停</button>
+            <button class="control-btn" id="reset-btn">重置</button>
+        </div>
+
+        <div class="game-board-container">
+            <div class="game-board" id="game-board"></div>
+        </div>
+
+        <div class="game-status" id="game-status"></div>
+
+        <div class="best-scores">
+            <h3>最佳成绩</h3>
+            <div class="score-item">
+                <span class="score-label">初级:</span>
+                <span class="score-value" id="best-easy">--</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">中级:</span>
+                <span class="score-value" id="best-medium">--</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">高级:</span>
+                <span class="score-value" id="best-hard">--</span>
+            </div>
+        </div>
+
+        <div class="theme-selector">
+            <div class="theme-dot" data-theme="default" title="默认主题"></div>
+            <div class="theme-dot" data-theme="dark" title="夜间主题"></div>
+            <div class="theme-dot" data-theme="eye-care" title="护眼主题"></div>
+            <div class="theme-dot" data-theme="pink" title="粉色主题"></div>
+        </div>
+
+        <div class="signature">@baizt</div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
